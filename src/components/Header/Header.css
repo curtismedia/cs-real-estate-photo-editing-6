@@ -1,0 +1,242 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header__inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* --- States --- */
+.site-header--over {
+  background: transparent;
+  color: var(--light);
+}
+.site-header--solid {
+  background: rgba(245, 242, 236, 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--charcoal);
+  border-bottom-color: var(--line);
+}
+
+/* --- Logo --- */
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.logo__mark {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+.logo__word {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  opacity: 0.75;
+}
+
+/* --- Nav --- */
+.site-nav {
+  display: flex;
+  gap: 2.25rem;
+  margin-left: auto;
+  margin-right: 2rem;
+}
+.site-nav__link {
+  position: relative;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding: 0.25rem 0;
+  opacity: 0.85;
+  transition: opacity var(--dur) var(--ease);
+}
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+.site-nav__link:hover { opacity: 1; }
+.site-nav__link:hover::after,
+.site-nav__link.is-active::after { transform: scaleX(1); }
+
+/* --- Actions --- */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.site-header__cta {
+  padding: 0.7rem 1.2rem;
+  font-size: var(--fs-label);
+  white-space: nowrap;
+}
+.site-header__cta-short { display: none; }
+.site-header--over .site-header__cta {
+  border-color: var(--light);
+  color: var(--light);
+}
+.site-header--over .site-header__cta:hover {
+  background: var(--light);
+  color: var(--charcoal);
+}
+
+/* --- Menu toggle (mobile) --- */
+.menu-toggle {
+  display: none;
+  width: 30px;
+  height: 20px;
+  position: relative;
+}
+.menu-toggle span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.menu-toggle span:nth-child(1) { top: 0; }
+.menu-toggle span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.menu-toggle span:nth-child(3) { bottom: 0; }
+
+/* --- Mobile fullscreen menu ---------------------------------------------
+   Rendered as a SIBLING of .site-header (see Header.jsx). .site-header--solid
+   applies backdrop-filter, which would otherwise become the containing block
+   for this fixed panel and shrink `inset: 0` down to the header strip — that
+   was the root cause of the see-through menu.
+
+   z-index sits above the header (100) and above the sticky Free Test CTA (95).
+   ------------------------------------------------------------------------ */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Fully opaque — no page content may read through. */
+  background: var(--ivory);
+  color: var(--charcoal);
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-1.5rem);
+  pointer-events: none;
+  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease),
+    visibility 0s linear var(--dur);
+}
+.mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: transform var(--dur-slow) var(--ease), opacity var(--dur-slow) var(--ease),
+    visibility 0s;
+}
+
+/* Top bar inside the panel — holds the mark and the X. */
+.mobile-menu__bar {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-menu__logo { color: var(--charcoal); }
+
+.mobile-menu__close {
+  width: 48px;
+  height: 48px;
+  margin-right: -12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-size: 2.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease);
+}
+.mobile-menu__close:hover { opacity: 0.6; }
+
+.mobile-menu__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 2rem;
+}
+.mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.mobile-menu__link {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 10vw, 4rem);
+  line-height: 1.1;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: color var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+}
+.mobile-menu__link:hover {
+  color: var(--stone);
+  padding-left: 0.75rem;
+}
+.mobile-menu__footer { margin-top: 2rem; }
+
+/* Desktop never shows the panel, whatever the state. */
+@media (min-width: 901px) {
+  .mobile-menu { display: none; }
+}
+
+/* --- Breakpoints --- */
+@media (max-width: 900px) {
+  .site-nav { display: none; }
+  .menu-toggle { display: block; }
+  .site-header__inner { gap: 0.75rem; }
+  .site-header__actions { gap: 0.75rem; }
+  .site-header__cta {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+  .site-header__cta-full { display: none; }
+  .site-header__cta-short { display: inline; }
+  .logo__word { display: none; }
+}
+
+@media (max-width: 360px) {
+  .site-header__cta { padding: 0.55rem 0.7rem; }
+  .site-header__cta .arrow { display: none; }
+}

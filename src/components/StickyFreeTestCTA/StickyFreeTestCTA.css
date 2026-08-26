@@ -1,0 +1,68 @@
+/* --------------------------------------------------------------------------
+   Sticky mobile Free Test CTA.
+
+   Sits below the mobile menu (z-index 130) and below the header (100), above
+   page content. Deliberately editorial rather than a floating pill: full-bleed
+   charcoal bar, hairline top rule, uppercase letter-spaced type — the same
+   language as .btn--solid elsewhere on the site.
+   -------------------------------------------------------------------------- */
+.sticky-cta {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 100vw;
+  z-index: 95;
+  background: var(--ivory);
+  border-top: 1px solid var(--line);
+  padding: 0.65rem var(--gutter) calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  transform: translateY(0);
+  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+
+.sticky-cta.is-hidden {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sticky-cta__btn {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  background: var(--charcoal);
+  color: var(--ivory);
+  border: 1px solid var(--charcoal);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.sticky-cta__btn:active { background: var(--stone-deep); border-color: var(--stone-deep); }
+.sticky-cta__label { white-space: nowrap; }
+
+/* Mobile only — desktop keeps the header CTA. */
+@media (max-width: 900px) {
+  .sticky-cta { display: block; }
+  /* Room so the bar never covers the end of the footer. */
+  body.has-sticky-cta .footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Very narrow phones — keep it on one line by easing the tracking. */
+@media (max-width: 360px) {
+  .sticky-cta__btn { font-size: 0.7rem; letter-spacing: 0.1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-cta { transition: none; }
+}
